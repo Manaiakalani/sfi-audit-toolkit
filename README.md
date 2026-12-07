@@ -1,4 +1,24 @@
-# SFI Audit Toolkit
+<div align="center">
+  <h1>SFI Audit Toolkit</h1>
+  <p><strong>Score any repo against the six SFI pillars, from the command line or inside your AI agent.</strong></p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/Manaiakalani/sfi-audit-toolkit" alt="MIT License" /></a>
+    <a href="https://github.com/Manaiakalani/sfi-audit-toolkit/actions/workflows/ci.yml"><img src="https://github.com/Manaiakalani/sfi-audit-toolkit/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  </p>
+  <p>
+    <a href="#quickstart">Quickstart</a> &middot;
+    <a href="#use-it-from-your-agent">Use it from your agent</a> &middot;
+    <a href="#what-it-audits-the-six-sfi-pillars">The six pillars</a> &middot;
+    <a href="#how-the-audit-works">How it works</a> &middot;
+    <a href="./docs/ARCHITECTURE.md">Architecture</a> &middot;
+    <a href="./skill.md">Skill</a>
+  </p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/scorecard-dark.png" />
+    <img src="docs/screenshots/scorecard-light.png" alt="Terminal output of run_audit.py on the noncompliant test fixture: an overall score of 22 out of 100, grade F, and a per-pillar table of passes, failures and manual checks" width="900" />
+  </picture>
+  <p><sub>Real output from <code>harness/run_audit.py</code> on the bundled <code>noncompliant</code> test fixture.</sub></p>
+</div>
 
 **Audit any repository against Microsoft's Secure Future Initiative (SFI) security
 pillars.** A versioned, fully-sourced knowledge base of the six SFI engineering
@@ -27,27 +47,6 @@ command line or directly inside an AI agent.
 - **Docs**: [`docs/`](./docs): sources runbook, provenance/refresh procedure,
   and architecture (incl. the multi-model build record).
 
-## What it audits: the six SFI pillars
-
-The knowledge base covers all six Microsoft SFI engineering pillars, each with
-auditable criteria, Zero Trust mapping, and NIST CSF 2.0 functions:
-
-1. **Protect identities and secrets**: phishing-resistant MFA, managed and
-   short-lived workload identities, hardened secret vaults, least-privilege
-   just-in-time access.
-2. **Protect tenants and isolate systems**: tenant inventory and ownership,
-   cross-tenant deny-by-default, production/non-production isolation, Microsoft
-   Entra application governance.
-3. **Protect networks**: deny-by-default segmentation, private management and
-   PaaS access, strict egress control, identity-aware encrypted connectivity.
-4. **Protect engineering systems**: pinned dependencies and CI/CD actions,
-   pipeline least privilege, secret scanning, code-owner review, supply-chain
-   integrity.
-5. **Monitor and detect threats**: centralized security logging, standardized
-   audit telemetry, threat detection coverage.
-6. **Accelerate response and remediation**: incident response readiness, a
-   published security policy, automated containment and remediation.
-
 ## Quickstart
 
 ```powershell
@@ -68,6 +67,35 @@ python -m venv .venv
 The scanner is **strictly read-only**: it never writes to the target and never
 transmits repository contents anywhere. Secret-looking values are redacted out
 of all evidence before it is returned.
+
+## Use it from your agent
+
+| Surface | What you get | Start here |
+| --- | --- | --- |
+| **MCP server** | 12 tools and 3 resources over stdio: reference lookups plus the read-only scanner (`audit_repo`, `audit_summary`, `generate_scorecard`) | [Using it as an MCP server](#using-it-as-an-mcp-server) and [`mcp_server/`](./mcp_server) |
+| **Copilot skill** | [`skill.md`](./skill.md) teaches an agent how to run an SFI audit | [`skill.md`](./skill.md) |
+| **CLI harness** | `harness/run_audit.py` writes the scorecard as JSON and Markdown | [Quickstart](#quickstart) |
+
+## What it audits: the six SFI pillars
+
+The knowledge base covers all six Microsoft SFI engineering pillars, each with
+auditable criteria, Zero Trust mapping, and NIST CSF 2.0 functions:
+
+1. **Protect identities and secrets**: phishing-resistant MFA, managed and
+   short-lived workload identities, hardened secret vaults, least-privilege
+   just-in-time access.
+2. **Protect tenants and isolate systems**: tenant inventory and ownership,
+   cross-tenant deny-by-default, production/non-production isolation, Microsoft
+   Entra application governance.
+3. **Protect networks**: deny-by-default segmentation, private management and
+   PaaS access, strict egress control, identity-aware encrypted connectivity.
+4. **Protect engineering systems**: pinned dependencies and CI/CD actions,
+   pipeline least privilege, secret scanning, code-owner review, supply-chain
+   integrity.
+5. **Monitor and detect threats**: centralized security logging, standardized
+   audit telemetry, threat detection coverage.
+6. **Accelerate response and remediation**: incident response readiness, a
+   published security policy, automated containment and remediation.
 
 ## Using it as an MCP server
 
@@ -94,6 +122,9 @@ See [`skill.md`](./skill.md) for the full workflow and scoring model.
 
 ## Repository layout
 
+<details>
+<summary><strong>Show the repository layout</strong></summary>
+
 ```
 data/        Canonical knowledge base (single source of truth)
 skill.md     Unified SFI audit skill (YAML frontmatter + guidance)
@@ -105,7 +136,12 @@ docs/        SOURCES.md, PROVENANCE.md, ARCHITECTURE.md
 reports/     Generated scorecards (e.g. this repo's self-audit)
 ```
 
+</details>
+
 ## Refreshing the knowledge base
+
+<details>
+<summary><strong>Show the refresh steps</strong></summary>
 
 The pillars evolve as Microsoft publishes new SFI guidance and progress reports.
 To update what we audit, follow the runbook in
@@ -113,6 +149,8 @@ To update what we audit, follow the runbook in
 Learn pages + latest progress report into `staging/`, run
 `python scripts/build_kb.py`, review the diff, bump the KB version, and re-run the
 tests. Guidance and the scanner both read `data/`, so they never drift.
+
+</details>
 
 ## License
 
