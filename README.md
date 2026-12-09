@@ -4,6 +4,7 @@
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/Manaiakalani/sfi-audit-toolkit" alt="MIT License" /></a>
     <a href="https://github.com/Manaiakalani/sfi-audit-toolkit/actions/workflows/ci.yml"><img src="https://github.com/Manaiakalani/sfi-audit-toolkit/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="https://scorecard.dev/viewer/?uri=github.com/Manaiakalani/sfi-audit-toolkit"><img src="https://api.scorecard.dev/projects/github.com/Manaiakalani/sfi-audit-toolkit/badge" alt="OpenSSF Scorecard" /></a>
   </p>
   <p>
     <a href="#quickstart">Quickstart</a> &middot;
