@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="docs/assets/logo.svg" alt="SFI Audit Toolkit logo" width="96" />
   <h1>SFI Audit Toolkit</h1>
   <p><strong>Score any repo against the six SFI pillars, from the command line or inside your AI agent.</strong></p>
   <p>
