@@ -51,6 +51,11 @@ command line or directly inside an AI agent.
 
 ## Quickstart
 
+Requires **Python 3.10+**. No API keys or network access needed — the scanner is
+fully local.
+
+PowerShell (Windows):
+
 ```powershell
 # 1. Create an isolated environment and install the server (editable)
 python -m venv .venv
@@ -64,6 +69,23 @@ python -m venv .venv
 
 # 4. Run the tests
 .\.venv\Scripts\python.exe -m pytest mcp_server\tests -q
+```
+
+bash / zsh (macOS, Linux):
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -e mcp_server
+
+# Audit a project -> reports/<repo>-sfi-scorecard.{json,md}
+python harness/run_audit.py /path/to/project --out reports
+
+# Or audit this repo itself
+python harness/run_audit.py --self --out reports
+
+# Run the tests
+python -m pytest mcp_server/tests -q
 ```
 
 The scanner is **strictly read-only**: it never writes to the target and never
@@ -132,13 +154,32 @@ data/        Canonical knowledge base (single source of truth)
 skill.md     Unified SFI audit skill (YAML frontmatter + guidance)
 mcp_server/  FastMCP server: knowledge, scanner, checks, report, tests
 harness/     CLI runner + scorecard + golden fixtures
-scripts/     build_kb.py: rebuilds data/ from staging/ (refresh step)
+scripts/     build_kb.py: rebuilds data/ from staging/ (refresh step); register_mcp.ps1
 staging/     Per-model research fragments (inputs to build_kb.py)
 docs/        SOURCES.md, PROVENANCE.md, ARCHITECTURE.md
 reports/     Generated scorecards (e.g. this repo's self-audit)
 ```
 
 </details>
+
+## Testing
+
+```bash
+pip install -e "mcp_server[test]"       # package + pytest
+python -m pytest mcp_server/tests -q    # knowledge base, scanner, server smoke tests
+
+# Rebuild the knowledge base and confirm data/ is byte-identical (CI enforces this)
+python scripts/build_kb.py && git diff --exit-code -- data
+
+# Self-audit this repo (CI requires zero hard findings)
+python harness/run_audit.py --self
+```
+
+`harness/fixtures/` ships `compliant/` and `noncompliant/` golden repos used for
+regression testing. CI (`.github/workflows/ci.yml`) runs the pytest suite, the
+KB reproducibility check, and the self-audit on every push and PR; the
+OpenSSF Scorecard badge above comes from
+[`.github/workflows/scorecard.yml`](.github/workflows/scorecard.yml).
 
 ## Refreshing the knowledge base
 
