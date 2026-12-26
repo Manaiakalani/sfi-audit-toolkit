@@ -13,7 +13,8 @@
     <a href="#what-it-audits-the-six-sfi-pillars">The six pillars</a> &middot;
     <a href="#how-the-audit-works">How it works</a> &middot;
     <a href="./docs/ARCHITECTURE.md">Architecture</a> &middot;
-    <a href="./skill.md">Skill</a>
+    <a href="./skill.md">Skill</a> &middot;
+    <a href="#contributing-and-security">Contributing</a>
   </p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/scorecard-dark.png" />
@@ -195,7 +196,24 @@ tests. Guidance and the scanner both read `data/`, so they never drift.
 
 </details>
 
+## Contributing and security
+
+- **Contributions welcome:** open an issue to discuss non-trivial changes, then
+  send a PR. [`AGENTS.md`](./AGENTS.md) documents the commands, layout, and
+  pitfalls (read-only scanner, SHA-pinned actions, generated `data/`, `mcp` 1.x
+  pin) that CI enforces.
+- **Security reports:** do **not** open a public issue for vulnerabilities — use
+  GitHub private vulnerability reporting as described in
+  [`SECURITY.md`](./SECURITY.md).
+- **Good first contributions:** add or refine a criterion's signals in
+  `staging/` and rebuild the knowledge base, improve the HTML/Markdown scorecard,
+  or add regression fixtures under `harness/fixtures/`.
+- **Keywords:** Microsoft Secure Future Initiative (SFI), security audit,
+  compliance, DevSecOps, Zero Trust, NIST CSF 2.0, Model Context Protocol (MCP),
+  GitHub Copilot skill, CLI scorecard.
+
 ## License
 
 Released under the [MIT License](./LICENSE): © 2026 Maximilian Stein. A personal
-project, maintained on a best-effort basis.
+project, maintained on a best-effort basis. Not affiliated with, authorized by,
+or endorsed by Microsoft.
