@@ -1,0 +1,31 @@
+# SFI Audit Toolkit
+
+> Unofficial toolkit for auditing a repository against Microsoft's Secure Future Initiative (SFI), delivered as an MCP server, a GitHub Copilot skill, and a CLI harness.
+
+It combines a versioned, sourced knowledge base of the six SFI engineering pillars with a read-only repository and config scanner. Every control maps to Zero Trust and the NIST Cybersecurity Framework (CSF 2.0). It is a personal project, not affiliated with, authorized by, or endorsed by Microsoft, and it is a heuristic aid, not a compliance certification. Requires Python 3.10 or newer.
+
+## Start here
+
+- [README](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/README.md): overview, quickstart, the six SFI pillars, how the audit works, testing, and refreshing the knowledge base
+- [SFI audit skill](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/skill.md): teaches an agent how to run an SFI audit, including the workflow and scoring model
+- [MCP server README](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/mcp_server/README.md): installing and running the sfi-audit MCP server, its 12 tools, 3 resources, and package modules
+
+## Documentation
+
+- [Architecture](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/docs/ARCHITECTURE.md): how the knowledge base feeds the skill, the MCP server, and the harness
+- [Sources runbook](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/docs/SOURCES.md): how the SFI knowledge base is sourced
+- [Provenance](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/docs/PROVENANCE.md): provenance of the knowledge base and the refresh procedure
+- [Security policy](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/SECURITY.md): how to report vulnerabilities privately
+- [AGENTS.md](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/AGENTS.md): commands, layout, and pitfalls for coding agents working in this repo
+
+## Knowledge base
+
+- [Pillars](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/data/sfi_pillars.json): the six SFI engineering pillars and their objectives
+- [Checklists](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/data/sfi_checklists.json): audit criteria with signals and anti-signals
+- [Principles](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/data/sfi_principles.json): SFI principles
+- [Patterns](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/data/sfi_patterns.json): patterns and practices catalog
+- [Sources ledger](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/data/sources.json): machine-readable provenance ledger
+
+## Optional
+
+- [CLI harness](https://github.com/Manaiakalani/sfi-audit-toolkit/blob/main/harness/run_audit.py): runs an audit and writes the scorecard as JSON and Markdown

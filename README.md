@@ -14,6 +14,7 @@
     <a href="#how-the-audit-works">How it works</a> &middot;
     <a href="./docs/ARCHITECTURE.md">Architecture</a> &middot;
     <a href="./skill.md">Skill</a> &middot;
+    <a href="./llms.txt">llms.txt</a> &middot;
     <a href="#contributing-and-security">Contributing</a>
   </p>
   <picture>
